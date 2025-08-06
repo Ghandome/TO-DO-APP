@@ -15,7 +15,7 @@ radioCheck.addEventListener("click", () => {
     if (text === "") {
         alert("Please input a to do list");
         return;
-    } 
+    }
     
 
     const li = document.createElement("li");
@@ -30,7 +30,6 @@ li.innerHTML = `<div class="list-item-container">
 
 textInput.value = "";
 
-
 const checkbox = li.querySelector(".checkbox");
 const spanText = li.querySelector(".span-text");
 checkbox.addEventListener("click", () => {
@@ -38,15 +37,16 @@ checkbox.addEventListener("click", () => {
 
     totalLeft();
     saveTasks();
+    
 });
 
 const crossContainer = li.querySelector(".cross-container");
 
 crossContainer.addEventListener("click", () => {
     li.remove();
+    totalLeft();
+    saveTasks();
 });
-totalLeft();
-saveTasks();
 });
 
 clear.addEventListener("click", () => {
@@ -144,13 +144,45 @@ moonIcon.addEventListener("click", () => {
 });
 
 function saveTasks() {
-    const tasks = [];
-    document.querySelectorAll(".list li").forEach(li => {
-    const text = li.querySelector(".span-text").textContent;
-    const completed = li.querySelector(".checkbox").checked;
-    tasks.push({ text, completed });
-  });
-  localStorage.setItem("tasks", JSON.stringify(tasks));
+    let tasks = [];
+    document.querySelectorAll(".list li").forEach((task) => {
+        let text = task.querySelector(".span-text").textContent;
+        let completed = task.querySelector(".checkbox").checked;
+        tasks.push({text: text, completed: completed});
+    });
+    localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
+window.addEventListener("DOMContentLoaded", loadTasks)
+
+function loadTasks() {
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    tasks.forEach((task) => {
+        let li = document.createElement("li");
+        li.innerHTML = `<div class="list-item-container">
+                <input type="checkbox" class="checkbox" ${task.completed ? "checked" : ""} />
+                <span class="span-text ${task.completed ? "completed" : ""}">${task.text}</span>
+                <div class="cross-container">
+                <img src="./Assets/images/icon-cross.svg"  class="cross"/>
+                </div>
+                </div>`
+                taskList.appendChild(li);
+
+    let checkbox = li.querySelector(".checkbox");
+    checkbox.addEventListener("click", () => {
+        li.querySelector(".span-text").classList.toggle("completed", checkbox.checked);
+            saveTasks(); 
+            totalLeft(); 
+    });
+
+    let crossContainer = li.querySelector(".cross-container");
+        crossContainer.addEventListener("click", () => {
+            li.remove();
+            saveTasks();
+            totalLeft();
+        });
+    });
+    totalLeft();
+}
 

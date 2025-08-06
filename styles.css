@@ -297,8 +297,8 @@ body.light-theme .completed {
 }
 
 main {
-    width: 100vw;
-    position: relative;
+    width: 95vw;
+    position: absolute;
     left: 10px;
 }
 
