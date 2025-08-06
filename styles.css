@@ -297,19 +297,22 @@ body.light-theme .completed {
 }
 
 main {
-    width: 90vw;
-    position: absolute;
-    left: 30px;
+    width: 100vw;
+    position: relative;
+    left: 10px;
 }
 
 .input-container {
    display: flex;
    flex-direction: row;
+   align-items: center;
    gap: 10px;
+   padding-left: 10px;
+   width: 97vw;
 }
 
 .filter {
-   width: 82vw;
+   width: 95vw;
    padding-left: 0;
 }
 
@@ -318,15 +321,20 @@ main {
     font-size: 10px;
 }
 
+.list-container {
+        width: 97%;      
+}
+
+
 body.light-theme .input-container {
         border: 2px solid var(--Gray-50);
         background-color: var(--Gray-50);
     }
 
     body.light-theme main {
-        width: 90vw;
+        width: 95vw;
         position: absolute;
-        left: 30px;
+        left: 10px;
     }
 
     body.light-theme .list-container {
